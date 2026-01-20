@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CHAN Game">
+    <title>CHAN Game - Win Prizes!</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkNIQU4gR2FtZSIsCiAgInNob3J0X25hbWUiOiAiQ0hBTiIsCiAgImRlc2NyaXB0aW9uIjogIkRyb3AgYmFsbHMgYW5kIHdpbiBwcml6ZXMhIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjNjY3ZWVhIiwKICAidGhlbWVfY29sb3IiOiAiIzY2N2VlYSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicgZmlsbD0nJTY2N2VlYScvPjxjaXJjbGUgY3g9Jzk2JyBjeT0nOTYnIHI9JzQwJyBmaWxsPSclZmZmJy8+PHRleHQgeD0nOTYnIHk9JzExMCcgZm9udC1zaXplPSc0OCcgZmlsbD0nJTY2N2VlYScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J0FyaWFsJz4kPC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgZmlsbD0nJTY2N2VlYScvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1Nicgcj0nMTIwJyBmaWxsPSclZmZmJy8+PHRleHQgeD0nMjU2JyB5PSczMDAnIGZvbnQtc2l6ZT0nMTQwJyBmaWxsPSclNjY3ZWVhJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwnPiQ8L3RleHQ+PC9zdmc+IiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: clamp(1.2em, 4vw, 1.8em);
+            font-weight: bold;
+        }
+
+        #gameCanvas {
+            border: 3px solid #333;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            background: #2c3e50;
+            cursor: pointer;
+            touch-action: none;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: clamp(0.9em, 3vw, 1.1em);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .instructions {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: clamp(0.8em, 2.5vw, 0.95em);
+        }
+
+        .install-prompt {
+            background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+            color: #000;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .install-prompt button {
+            background: #fff;
+            color: #333;
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+                border-radius: 15px;
+            }
+
+            h1 {
+                margin-bottom: 10px;
+            }
+
+            .stats {
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+
+            .stat-box {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Orientation lock hint */
+        @media (orientation: landscape) and (max-width: 900px) {
+            body::before {
+                content: '📱 Rotate device to portrait mode for best experience';
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: #ff6b6b;
+                color: white;
+                padding: 10px;
+                text-align: center;
+                z-index: 1000;
+                font-size: 0.9em;
+            }
+        }
+
+        /* Sound toggle */
+        .sound-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <button class="sound-toggle" onclick="toggleSound()" id="soundBtn">🔊</button>
+
+    <div class="container">
+        <div class="install-prompt" id="installPrompt">
+            <strong>📱 Install this app!</strong><br>
+            Add to your home screen for the best experience
+            <br><button onclick="installApp()">Install Now</button>
+        </div>
+
+        <h1>🎰 CHAN GAME</h1>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Total Wins</div>
+                <div class="stat-value" id="totalWins">$0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Last Win</div>
+                <div class="stat-value" id="lastWin">-</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Drops</div>
+                <div class="stat-value" id="dropCount">0</div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="700" height="600"></canvas>
+        
+        <div class="controls">
+            <button onclick="dropBall()">🎯 DROP BALL</button>
+            <button onclick="resetGame()">🔄 RESET</button>
+        </div>
+        
+        <div class="instructions">
+            Tap "DROP BALL" or tap anywhere on the board to play!
+        </div>
+    </div>
+
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        let soundEnabled = true;
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoY2FjaGVzLm9wZW4oJ2NoYW4tY2FjaGUnKS50aGVuKGZ1bmN0aW9uKGNhY2hlKSB7CiAgICByZXR1cm4gY2FjaGUuYWRkQWxsKFsnLi8nXSk7CiAgfSkpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LnJlc3BvbmRXaXRoKGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uKHJlc3BvbnNlKSB7CiAgICByZXR1cm4gcmVzcG9uc2UgfHwgZmV0Y2goZXZlbnQucmVxdWVzdCk7CiAgfSkpOwp9KTs=')
+                .catch(err => console.log('SW registration failed'));
+        }
+
+        // Install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'block';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('App installed');
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').style.display = 'none';
+                });
+            }
+        }
+
+        // Sound toggle
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // Simple sound effects using Web Audio API
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(frequency, duration, type = 'sine') {
+            if (!soundEnabled) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playBounce() {
+            playSound(200, 0.05);
+        }
+
+        function playWin(prize) {
+            const baseFreq = 400 + (prize * 2);
+            playSound(baseFreq, 0.3, 'square');
+            setTimeout(() => playSound(baseFreq * 1.5, 0.3, 'square'), 100);
+        }
+
+        // Canvas setup
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Responsive canvas
+        function resizeCanvas() {
+            const maxWidth = Math.min(700, window.innerWidth - 40);
+            const ratio = 600 / 700;
+            canvas.style.width = maxWidth + 'px';
+            canvas.style.height = (maxWidth * ratio) + 'px';
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Game settings
+        const pegRadius = 4;
+        const ballRadius = 8;
+        const rows = 12;
+        const cols = 15;
+        const pegSpacing = 45;
+        const startX = 50;
+        const startY = 50;
+        const gravity = 0.4;
+        const bounce = 0.6;
+
+        // Prize values
+        const prizes = [100, 20, 5, 50, 5, 200, 5, 50, 20, 100];
+        const prizeColors = ['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#FF6B6B', '#00FF00', '#FF6B6B', '#4ECDC4', '#FFA500', '#FFD700'];
+
+        // Game state
+        let balls = [];
+        let pegs = [];
+        let totalWins = 0;
+        let dropCount = 0;
+
+        // Load saved data
+        if (localStorage.getItem('chanTotalWins')) {
+            totalWins = parseInt(localStorage.getItem('chanTotalWins'));
+            dropCount = parseInt(localStorage.getItem('chanDropCount') || 0);
+            document.getElementById('totalWins').textContent = `$${totalWins.toLocaleString()}`;
+            document.getElementById('dropCount').textContent = dropCount;
+        }
+
+        // Create pegs
+        function createPegs() {
+            pegs = [];
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const x = startX + col * pegSpacing + (row % 2 === 0 ? 0 : pegSpacing / 2);
+                    const y = startY + row * pegSpacing;
+                    pegs.push({ x, y });
+                }
+            }
+        }
+
+        // Ball class
+        class Ball {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = 0;
+                this.radius = ballRadius;
+                this.active = true;
+                this.color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            }
+
+            update() {
+                if (!this.active) return;
+
+                this.vy += gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+
+                pegs.forEach(peg => {
+                    const dx = this.x - peg.x;
+                    const dy = this.y - peg.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < this.radius + pegRadius) {
+                        playBounce();
+                        
+                        const angle = Math.atan2(dy, dx);
+                        const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                        
+                        this.vx = Math.cos(angle) * speed * bounce;
+                        this.vy = Math.sin(angle) * speed * bounce;
+                        
+                        const overlap = this.radius + pegRadius - distance;
+                        this.x += Math.cos(angle) * overlap;
+                        this.y += Math.sin(angle) * overlap;
+                    }
+                });
+
+                if (this.x - this.radius < 0) {
+                    this.x = this.radius;
+                    this.vx *= -bounce;
+                }
+                if (this.x + this.radius > canvas.width) {
+                    this.x = canvas.width - this.radius;
+                    this.vx *= -bounce;
+                }
+
+                if (this.y > canvas.height - 80) {
+                    this.active = false;
+                    this.calculatePrize();
+                }
+            }
+
+            calculatePrize() {
+                const slotWidth = canvas.width / prizes.length;
+                const slotIndex = Math.floor(this.x / slotWidth);
+                const prize = prizes[Math.min(slotIndex, prizes.length - 1)];
+                
+                totalWins += prize;
+                document.getElementById('totalWins').textContent = `$${totalWins.toLocaleString()}`;
+                document.getElementById('lastWin').textContent = `$${prize}`;
+                
+                // Save to localStorage
+                localStorage.setItem('chanTotalWins', totalWins);
+                localStorage.setItem('chanDropCount', dropCount);
+                
+                playWin(prize);
+                this.flashSlot(slotIndex);
+            }
+
+            flashSlot(index) {
+                const slotWidth = canvas.width / prizes.length;
+                const x = index * slotWidth;
+                
+                let flashes = 0;
+                const flashInterval = setInterval(() => {
+                    ctx.fillStyle = flashes % 2 === 0 ? '#FFFF00' : prizeColors[index];
+                    ctx.fillRect(x, canvas.height - 70, slotWidth - 2, 60);
+                    ctx.fillStyle = '#000';
+                    ctx.font = 'bold 20px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(prizes[index], x + slotWidth / 2, canvas.height - 35);
+                    
+                    flashes++;
+                    if (flashes > 6) clearInterval(flashInterval);
+                }, 100);
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.closePath();
+            }
+        }
+
+        function drawPegs() {
+            pegs.forEach(peg => {
+                ctx.beginPath();
+                ctx.arc(peg.x, peg.y, pegRadius, 0, Math.PI * 2);
+                ctx.fillStyle = '#95a5a6';
+                ctx.fill();
+                ctx.strokeStyle = '#7f8c8d';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.closePath();
+            });
+        }
+
+        function drawPrizeSlots() {
+            const slotWidth = canvas.width / prizes.length;
+            
+            for (let i = 0; i < prizes.length; i++) {
+                const x = i * slotWidth;
+                
+                ctx.fillStyle = prizeColors[i];
+                ctx.fillRect(x, canvas.height - 70, slotWidth - 2, 60);
+                
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, canvas.height - 70, slotWidth - 2, 60);
+                
+                ctx.fillStyle = '#000';
+                ctx.font = 'bold 18px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(prizes[i], x + slotWidth / 2, canvas.height - 35);
+            }
+        }
+
+        function dropBall() {
+            const x = canvas.width / 2 + (Math.random() - 0.5) * 100;
+            balls.push(new Ball(x, 20));
+            dropCount++;
+            document.getElementById('dropCount').textContent = dropCount;
+            playSound(300, 0.1);
+        }
+
+        function resetGame() {
+            if (confirm('Reset all stats? This will clear your total wins and drop count.')) {
+                balls = [];
+                totalWins = 0;
+                dropCount = 0;
+                document.getElementById('totalWins').textContent = '$0';
+                document.getElementById('lastWin').textContent = '-';
+                document.getElementById('dropCount').textContent = '0';
+                localStorage.removeItem('chanTotalWins');
+                localStorage.removeItem('chanDropCount');
+                playSound(150, 0.2);
+            }
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            drawPrizeSlots();
+            drawPegs();
+            
+            balls.forEach((ball, index) => {
+                ball.update();
+                ball.draw();
+                
+                if (!ball.active && ball.y > canvas.height) {
+                    balls.splice(index, 1);
+                }
+            });
+            
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Touch/Click events
+        canvas.addEventListener('click', dropBall);
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dropBall();
+        });
+
+        // Initialize
+        createPegs();
+        gameLoop();
+
+        // Prevent pull-to-refresh on mobile
+        document.body.addEventListener('touchmove', (e) => {
+            if (e.target === canvas) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
